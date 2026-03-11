@@ -12,6 +12,19 @@ class DetailPage extends StatefulWidget {
 class _DetailPageState extends State<DetailPage> {
   // State tombol Like
   bool isLiked = false;
+  late TextEditingController komentarController;
+
+  @override
+  void initState() {
+    super.initState();
+    komentarController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    komentarController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -94,6 +107,17 @@ class _DetailPageState extends State<DetailPage> {
                   ),
                   
                   const SizedBox(height: 30),
+
+                  TextField(
+                    controller: komentarController,
+                    maxLines: 4,
+                    decoration: InputDecoration(
+                      labelText: "Tulis Komentar Anda",
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                    ),
+                  ),
+
+                  const Divider(height: 40, thickness: 1),
                   
                   // Tombol Tambahan
                   SizedBox(
